@@ -1,0 +1,37 @@
+name: Web & Backend CI
+
+on:
+  push:
+    branches: [ main, master ]
+    paths-ignore:
+      - 'android/**'
+      - '**.md'
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  verify-web-and-api:
+    name: TypeCheck, Unit Tests & Production Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: TypeScript type-check
+        run: npm run lint
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Build frontend bundle
+        run: npm run build
